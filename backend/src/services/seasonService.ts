@@ -14,7 +14,7 @@ export function getTargetScoreMultiplier(targetScore: number): number {
   if (targetScore === 425) return 1.70;
   if (targetScore === 450) return 1.80;
   if (targetScore === 475) return 1.90;
-  return 2.00;
+  return 2.0;
 }
 
 export function getSeasonPoints(

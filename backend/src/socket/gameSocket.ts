@@ -36,7 +36,7 @@ export function setupGameSocket(io: Server): void {
     setPresence(userId, socket.id, 'online');
     io.emit('presence_update', { userId, status: 'online' });
 
-    socket.on('join_match', async (matchId: string) => {
+    socket.on('join_match', async ({ matchId }: { matchId: string }) => {
       try {
         const match = await prisma.match.findUnique({
           where: { id: matchId },
@@ -62,7 +62,7 @@ export function setupGameSocket(io: Server): void {
       }
     });
 
-    socket.on('ready', async (matchId: string) => {
+    socket.on('ready', async ({ matchId }: { matchId: string }) => {
       try {
         const match = await prisma.match.findUnique({
           where: { id: matchId },

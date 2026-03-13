@@ -377,7 +377,7 @@ interface ModEntry {
   id: string
   displayName: string
   playerNumber: string
-  permissions?: Record<string, boolean>
+  moderatorPermission?: Record<string, boolean>
 }
 
 function AdminModerators() {
@@ -402,7 +402,7 @@ function AdminModerators() {
           <div className="grid grid-cols-2 gap-2">
             {perms.map(perm => (
               <label key={perm} className="flex items-center gap-2 text-sm text-gray-300">
-                <input type="checkbox" checked={mod.permissions?.[perm] ?? false}
+                <input type="checkbox" checked={mod.moderatorPermission?.[perm] ?? false}
                   onChange={e => togglePerm(mod.id, perm, e.target.checked)} />
                 <span className="text-xs">{perm.replace(/([A-Z])/g, ' $1').trim()}</span>
               </label>

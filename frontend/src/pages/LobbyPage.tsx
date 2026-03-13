@@ -33,14 +33,17 @@ export default function LobbyPage() {
 
   const invite = async () => {
     if (!inviteInput.trim()) return
-    setInviting(true); setError('')
+    setInviting(true)
+    setError('')
     try {
       await api.post(`/matches/${matchId}/invite`, { identifier: inviteInput })
       setInviteInput(''); refetch()
     } catch (e: unknown) {
       const err = e as { response?: { data?: { error?: string } } }
       setError(err.response?.data?.error || 'Invite failed')
-    } finally { setInviting(false) }
+    } finally {
+      setInviting(false)
+    }
   }
 
   const markReady = () => api.post(`/matches/${matchId}/ready`).then(() => refetch())

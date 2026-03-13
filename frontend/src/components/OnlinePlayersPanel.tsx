@@ -37,7 +37,7 @@ export default function OnlinePlayersPanel() {
         {others.map(p => (
           <li key={p.userId} className="flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full ${statusColors[p.status] ?? 'bg-gray-400'} flex-shrink-0`} />
-            <Link to={`/profile/${p.userId}`} className="text-sm text-gray-200 hover:text-emerald-400 truncate flex-1">
+            <Link to={`/profile/${encodeURIComponent(p.displayName)}`} className="text-sm text-gray-200 hover:text-emerald-400 truncate flex-1">
               {p.displayName}
             </Link>
             <span className="text-xs text-gray-500">{statusLabels[p.status] ?? p.status}</span>

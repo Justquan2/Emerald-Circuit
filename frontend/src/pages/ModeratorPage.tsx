@@ -10,8 +10,8 @@ export default function ModeratorPage() {
   const { data: perms } = useQuery<Record<string, boolean>>({
     queryKey: ['mod-perms', user?.id],
     queryFn: () => api.get('/admin/moderators').then(r => {
-      const found = r.data.find((m: { id: string; permissions?: Record<string, boolean> }) => m.id === user?.id)
-      return found?.permissions || {}
+      const found = r.data.find((m: { id: string; moderatorPermission?: Record<string, boolean> }) => m.id === user?.id)
+      return found?.moderatorPermission || {}
     })
   })
 

@@ -34,8 +34,10 @@ export default function GamePage() {
     socket.on('score_update', (state: GameState) => setGameState(state))
 
     return () => {
-      socket.off('game_state'); socket.off('game_over')
-      socket.off('player_timeout'); socket.off('score_update')
+      socket.off('game_state')
+      socket.off('game_over')
+      socket.off('player_timeout')
+      socket.off('score_update')
     }
   }, [matchId, navigate, user?.id])
 
