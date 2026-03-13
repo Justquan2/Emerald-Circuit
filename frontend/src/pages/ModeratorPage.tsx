@@ -5,7 +5,7 @@ import { useAuthStore } from '../store/authStore'
 
 export default function ModeratorPage() {
   const user = useAuthStore(s => s.user)
-  const [msg] = useState('')
+  const [msg, setMsg] = useState('')
 
   const { data: perms } = useQuery<Record<string, boolean>>({
     queryKey: ['mod-perms', user?.id],
