@@ -62,9 +62,9 @@ export default function SeasonPage() {
               </tr>
             </thead>
             <tbody>
-              {standings.map((s, i) => (
+              {standings.map((s) => (
                 <tr key={s.userId} className="border-t border-gray-700/50">
-                  <td className="py-3 pl-4 font-bold text-gray-300">{i + 1}</td>
+                  <td className="py-3 pl-4 font-bold text-gray-300">{s.rank}</td>
                   <td className="py-3">
                     <Link to={`/profile/${s.playerNumber}`} className="hover:text-emerald-400 text-gray-100">{s.displayName}</Link>
                   </td>
