@@ -323,8 +323,8 @@ function startTurnTimer(io: Server, matchId: string, turnTimerSecs: number, game
       });
 
       startTurnTimer(io, matchId, turnTimerSecs, currentState);
-    } catch {
-      // ignore
+    } catch (err) {
+      console.error(`[turnTimer] Error processing timeout for match ${matchId}:`, err);
     }
   }, turnTimerSecs * 1000);
 

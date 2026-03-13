@@ -7,6 +7,8 @@ interface PresenceEntry {
   lastSeen: Date;
 }
 
+// NOTE: presenceMap is in-memory and scoped to a single process instance.
+// In a multi-instance deployment behind a load balancer, replace with a shared store (e.g., Redis).
 const presenceMap = new Map<string, PresenceEntry>();
 
 export function setPresence(userId: string, socketId: string, status: PresenceStatus): void {

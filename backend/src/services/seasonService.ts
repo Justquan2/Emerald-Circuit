@@ -4,7 +4,7 @@ export function getTargetScoreMultiplier(targetScore: number): number {
   if (targetScore === 175) return 0.10;
   if (targetScore === 200) return 0.20;
   if (targetScore === 225) return 0.30;
-  if (targetScore >= 250 && targetScore < 300) return 1.00;
+  if (targetScore >= 250 && targetScore <= 299) return 1.00;
   if (targetScore === 300) return 1.20;
   if (targetScore === 325) return 1.30;
   if (targetScore === 350) return 1.40;
