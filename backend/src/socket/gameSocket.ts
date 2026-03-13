@@ -9,6 +9,8 @@ const prisma = new PrismaClient();
 
 const turnTimers = new Map<string, NodeJS.Timeout>();
 
+const HIDDEN_TILE_VALUE = -1;
+
 interface AuthenticatedSocket extends Socket {
   userId: string;
   role: string;
@@ -269,7 +271,7 @@ function sanitizeGameState(gameState: GameState, viewingPlayerIndex: number): Sa
     board: gameState.board,
     scores: gameState.scores,
     currentPlayerIndex: gameState.currentPlayerIndex,
-    boneyard: gameState.boneyard.map(() => ({ high: -1, low: -1 })),
+    boneyard: gameState.boneyard.map(() => ({ high: HIDDEN_TILE_VALUE, low: HIDDEN_TILE_VALUE })),
     hand: gameState.playerHands[viewingPlayerIndex] ?? [],
     handCounts: gameState.playerHands.map(h => h.length),
     openEnds: gameState.openEnds,

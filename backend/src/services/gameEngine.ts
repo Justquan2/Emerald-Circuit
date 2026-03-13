@@ -193,7 +193,7 @@ export function initializeGameState(playerIds: string[], targetScore: number): G
       arms: { north: [], south: [], east: [], west: [] },
     },
     currentPlayerIndex: firstPlayer,
-    scores: new Array(numPlayers).fill(0) as number[],
+    scores: new Array<number>(numPlayers).fill(0),
     targetScore,
     spinner: null,
     arms: { north: [], south: [], east: [], west: [] },
