@@ -4,6 +4,7 @@ export function getTargetScoreMultiplier(targetScore: number): number {
   if (targetScore === 175) return 0.10;
   if (targetScore === 200) return 0.20;
   if (targetScore === 225) return 0.30;
+  // Standard range 250-299: base multiplier (1.00), increments of 0.10 per 25 above 300
   if (targetScore >= 250 && targetScore <= 299) return 1.00;
   if (targetScore === 300) return 1.20;
   if (targetScore === 325) return 1.30;
